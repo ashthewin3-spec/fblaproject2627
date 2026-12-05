@@ -101,3 +101,5 @@
 **Tools and why:** A test bot sends real mouse and key events through the same code as the game loop, so it tests the real screens. It played 80 full seasons with no crash.
 
 **Could be improved:** Playtesting on real machines, a pixel font, and sorting hurt players to the bench automatically.
+
+**Lineup fix:** the automatic lineup on the pre-match screen now puts healthy players first, so a hurt player is benched when we have enough healthy ones. The player can still move anyone with the Up buttons.

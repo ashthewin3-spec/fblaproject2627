@@ -22,7 +22,8 @@ class PrematchState:
     def on_enter(self):
         team = self.game.team
         # Best 6 players (by average skill) play, ordered by batting. The rest go on the bench.
-        best_six = sorted(team.squad, key=lambda player: -player.average_skill())[:6]
+        # Healthy players come first, so a hurt player only plays if we have no one else.
+        best_six = sorted(team.squad, key=lambda player: (player.is_injured, -player.average_skill()))[:6]
         bench = [player for player in team.squad if player not in best_six]
         team.batting_order = sorted(best_six, key=lambda player: -player.batting) + bench
         self.we_bat_first = True
