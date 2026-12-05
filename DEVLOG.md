@@ -87,3 +87,10 @@
 **Tools and why:** Same pygame code. We tested by rendering the screens headless and reading the screenshots.
 
 **Could be improved:** More reasons in the Why box (for example, which bowler or batting choice helped), more endings, a pixel font, and playtesting with classmates.
+
+## Title tagline and smarter Why box
+**Built:** The title screen has one plain sentence under the game name ("Coach a cricket team to win the state championship."). `Match` now counts our aggressive overs and how often Pitch Plan matched or missed (`logic/match_engine.py`). `explain_result()` uses those counts, and whether Powerplay was used, to give advice tied to the player's own choices.
+
+**Tools and why:** Same pygame code. Tested headless by playing 40 matches with fixed bad choices and reading the reasons it printed. `tools/simulate.py` still gives 55% and 7%, so balance did not change.
+
+**Could be improved:** Reasons for wins (we only explain losses by choices), a pixel font, more endings.

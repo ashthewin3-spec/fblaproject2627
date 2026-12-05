@@ -172,6 +172,10 @@ class Match:
         self.timeout_requested = False
         self.powerplay_requested = False
         self.boost_overs_left = 0
+        # Counters for the "Why?" box on the result screen: which of OUR choices were made.
+        self.aggressive_overs = 0
+        self.pitch_plan_hits = 0
+        self.pitch_plan_misses = 0
 
     # ----- Simple questions the screens ask -----
 
@@ -254,6 +258,13 @@ class Match:
             self.log.append("TIMEOUT! The coach rallies the team.")
         boost = TIMEOUT_BOOST if self.boost_overs_left > 0 else 0
 
+        if self.us_batting and choice == "aggressive":
+            self.aggressive_overs += 1
+        if not self.us_batting and choice == "pitch_plan":
+            if is_pitch_plan_good(bowler, self.opponent):
+                self.pitch_plan_hits += 1
+            else:
+                self.pitch_plan_misses += 1
         if not self.us_batting:
             self.overs_bowled[bowler.name] += 1
             self.last_bowler_name = bowler.name

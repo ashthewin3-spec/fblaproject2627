@@ -50,6 +50,15 @@ def explain_result(team, season, match):
     Call this BEFORE record_match, because record_match changes morale and fitness."""
     won = match.we_won()
     reasons = []
+    # Our own choices in the match come first, because they are what the player can change.
+    if match.pitch_plan_hits:
+        reasons.append(f"Pitch Plan worked {match.pitch_plan_hits} time(s) against their weakness.")
+    if match.pitch_plan_misses and not won:
+        reasons.append("Pitch Plan missed. Pick a bowler that suits the pitch.")
+    if match.aggressive_overs >= 3 and not won:
+        reasons.append(f"{match.aggressive_overs} aggressive overs cost wickets. Mix in Balanced.")
+    if not match.powerplay_used and not won:
+        reasons.append("You never used Powerplay. It is free once a match.")
     if team.team_morale >= 70:
         reasons.append(f"High morale ({team.team_morale}) lifted the team.")
     elif team.team_morale <= 30:

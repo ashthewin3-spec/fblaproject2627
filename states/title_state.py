@@ -47,6 +47,10 @@ class TitleState:
         draw_text(screen, "ACADEMY", 64, theme.COLOR_BOARD_TEXT, center=(640, 180))
         draw_text(screen, "Road to the Championship", 32, theme.COLOR_HIGHLIGHT, center=(640, 250))
 
+        # One plain sentence so a stranger knows what the game is about.
+        draw_text(screen, "Coach a cricket team to win the state championship.", 26, theme.COLOR_TEXT,
+                  center=(640, 305))
+
         # Cricket gear on both sides of the buttons.
         draw_bat(screen, 250, 460, 190, degrees=-25)
         draw_stumps(screen, 330, 560, 90)
