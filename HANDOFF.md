@@ -17,7 +17,7 @@ Playable start to finish: title screen (Play, Instructions, Quit), 4-page How to
 
 Folders: `states/` one file per screen, `logic/` rules with no drawing (`match_engine.py` holds `resolve_ball`), `ui/` widgets and drawing, `data/` plain data (events, players, recruits, opponents, endings, bench), `tools/` helper scripts, `assets/sounds/`.
 
-Balance: opponent ratings 28, 35, 42, 48, 54 (Stormvale, Copperfield, Ironwood Prep, Falcon Crest, Lakemont, all invented). `tools/simulate.py` gives a sensible bot about 55% title wins and random clicking about 7%.
+Balance: opponent ratings 33, 35, 42, 48, 54 (Stormvale, Copperfield, Ironwood Prep, Falcon Crest, Lakemont, all invented). `tools/simulate.py` gives a sensible bot about 55% title wins and random clicking about 7%.
 
 ## 4. How to run and test
 - Run: `python3 main.py` (Mac) or `python main.py` (Windows) after `pip install -r requirements.txt`. Or double-click `run.command` / `run.bat`.

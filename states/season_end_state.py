@@ -55,9 +55,11 @@ class SeasonEndState:
 
         # Report card chart: for each player, a grey bar (start of season) and a blue bar (now).
         draw_text(screen, "Player growth (average skill)", 32, theme.COLOR_TEXT_DARK, topleft=(80, 290))
+        # With 8 players the rows must be closer together, or they run into the buttons.
+        row_height = min(43, 270 // len(team.squad))
         for number, player in enumerate(team.squad):
-            y = 335 + number * 43
-            draw_avatar(screen, 80, y - 3, 34, player.name, player.role)
+            y = 335 + number * row_height
+            draw_avatar(screen, 80, y - 3, min(34, row_height - 2), player.name, player.role)
             draw_text(screen, player.name, 26, theme.COLOR_TEXT_DARK, topleft=(122, y))
             start_width = int(500 * player.starting_average / 100)
             now_width = int(500 * player.average_skill() / 100)

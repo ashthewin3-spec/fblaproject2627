@@ -75,6 +75,10 @@ def explain_result(team, season, match):
     elif gap <= -8 and not won:
         reasons.append("We were the stronger team, so train more and use better tactics.")
     margin = abs(match.our_runs() - match.their_runs())
+    if won and margin >= 25:
+        reasons.append(f"A big win by {margin} runs. Your team outplayed them.")
+    if won and match.aggressive_overs >= 2:
+        reasons.append("Aggressive batting scored fast. It is risky, so it paid off this time.")
     if margin <= 8:
         reasons.append(f"A close match, decided by only {margin} runs.")
     if not reasons:

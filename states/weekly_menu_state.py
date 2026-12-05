@@ -60,8 +60,11 @@ class WeeklyMenuState:
         self.message = "Who should practice?"
         self.mode_buttons = []
         for number, player in enumerate(self.game.team.squad):
-            self.mode_buttons.append(Button(470, 250 + number * 44, 740, 40, f"{player.name} ({player.role})",
-                                            lambda p=player: self.pick_player(p), font_size=28))
+            button = Button(470, 250 + number * 44, 740, 40, f"{player.name} ({player.role})",
+                            lambda p=player: self.pick_player(p), font_size=28)
+            # Grey out players who cannot learn anything more (every skill is at their potential).
+            button.is_enabled = any(getattr(player, skill) < player.hidden_potential for skill in training.SKILL_NAMES)
+            self.mode_buttons.append(button)
         self.mode_buttons.append(Button(470, 250 + len(self.game.team.squad) * 44, 300, 40, "Cancel", self.cancel_mode, font_size=28))
 
     def pick_player(self, player):
@@ -70,8 +73,11 @@ class WeeklyMenuState:
         self.message = f"Which skill for {player.name}?"
         self.mode_buttons = []
         for number, skill in enumerate(training.SKILL_NAMES):
-            self.mode_buttons.append(Button(470, 250 + number * 60, 500, 52, skill.capitalize(),
-                                            lambda s=skill: self.pick_skill(s), hotkey=pygame.K_1 + number))
+            button = Button(470, 250 + number * 60, 500, 52, skill.capitalize(),
+                            lambda s=skill: self.pick_skill(s), hotkey=pygame.K_1 + number)
+            # A skill that is already at the player's potential cannot grow, so grey it out.
+            button.is_enabled = getattr(player, skill) < player.hidden_potential
+            self.mode_buttons.append(button)
         self.mode_buttons.append(Button(470, 250 + 3 * 60, 300, 46, "Cancel", self.cancel_mode, font_size=28))
 
     def pick_skill(self, skill):

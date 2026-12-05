@@ -52,7 +52,7 @@
 
 **Phase 12, Accessibility (lite):** Colorblind-safe colors, big-text toggle, keyboard shortcuts, sound toggle (top-right of every screen). No separate settings screen: the two buttons are always visible.
 
-**Phase 13, Balance simulator:** `tools/simulate.py` plays whole seasons with a sensible bot and a random bot. We lowered opponent ratings (28, 35, 42, 48, 54) so a sensible player wins the title about 50% of the time and random clicking about 6%.
+**Phase 13, Balance simulator:** `tools/simulate.py` plays whole seasons with a sensible bot and a random bot. We lowered opponent ratings (33, 35, 42, 48, 54) so a sensible player wins the title about 50% of the time and random clicking about 6%.
 
 **Phase 14, Builds:** `build_windows.bat` and `build_mac.command` use PyInstaller. NOT tested yet. Needs a run on Yuvan's PC, then a test on a second laptop with Wi-Fi off.
 
@@ -94,3 +94,10 @@
 **Tools and why:** Same pygame code. Tested headless by playing 40 matches with fixed bad choices and reading the reasons it printed. `tools/simulate.py` still gives 55% and 7%, so balance did not change.
 
 **Could be improved:** Reasons for wins (we only explain losses by choices), a pixel font, more endings.
+
+## Bug-fix pass
+**Built:** (1) Net Practice greys out players and skills that are already at their potential, so no clicks are wasted. (2) The season report card spaces rows closer when the squad has 8 players, so they no longer run into the buttons. (3) The Why box also explains wins (big margin, aggressive batting). (4) Stormvale's rating went from 28 to 33 so week 1 is not too easy. We re-ran `tools/simulate.py`: sensible bot 52% titles, random 8%. (5) We read every file in `states/` and checked that every event has a free choice, a pair of recruits is always affordable, and the "fired" ending works.
+
+**Tools and why:** A test bot sends real mouse and key events through the same code as the game loop, so it tests the real screens. It played 80 full seasons with no crash.
+
+**Could be improved:** Playtesting on real machines, a pixel font, and sorting hurt players to the bench automatically.
