@@ -66,7 +66,8 @@ def wrap_text(text, size, max_width):
         if text_width(try_line, size) <= max_width:
             current_line = try_line
         else:
-            lines.append(current_line)
+            if current_line != "":   # a single word wider than the box stays on its own line
+                lines.append(current_line)
             current_line = word
     lines.append(current_line)
     return lines

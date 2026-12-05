@@ -5,7 +5,7 @@
 # Two kinds of players are tested:
 #   "sensible" -- trains smartly, picks safe event choices, uses the match tactics well
 #   "random"   -- clicks anything (this should rarely win the championship)
-# Goal: sensible wins the title about 55% of the time, random about 10%.
+# Goal: sensible wins the title about 50% of the time, random under 10%.
 
 import os
 import random
