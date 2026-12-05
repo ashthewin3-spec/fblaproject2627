@@ -3,7 +3,7 @@
 For the judges: the player's journey, why we designed it this way, and our accessibility features.
 
 ## User journey
-1. **Title screen.** Three big buttons: Play, Instructions, Quit. A new player can read the rules first (4 pages) or jump straight in.
+1. **Title screen.** Three big buttons: Play, Instructions, Quit. A new player can read the rules first (5 pages) or jump straight in.
 2. **Preseason tryouts.** Pick 2 of 5 players. This teaches budget limits right away (fees come out of the money).
 3. **Weekly loop (5 weeks).** Management screen (3 training points) -> random event with choices -> lineup screen -> match -> result.
 4. **Matches.** One choice per over, so every click matters and a match lasts a few minutes.

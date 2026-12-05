@@ -3,6 +3,7 @@
 
 import pygame
 
+from logic import season_flow
 from logic.match_engine import Match
 from ui import theme
 from ui.background import draw_background
@@ -67,7 +68,10 @@ class PrematchState:
 
         self.info_panel.draw(screen)
         draw_text(screen, "Scouting report", 36, theme.COLOR_TEXT_DARK, topleft=(70, 120))
-        draw_text(screen, f"Rating: {opponent.team_rating}", 32, theme.COLOR_TEXT_DARK, topleft=(70, 180))
+        draw_text(screen, f"Rating: {opponent.team_rating}  (ours: {season_flow.team_strength(game.team)})",
+                  32, theme.COLOR_TEXT_DARK, topleft=(70, 180))
+        draw_text(screen, f"Danger: {season_flow.danger_label(game.team, opponent)}", 28,
+                  theme.COLOR_TEXT_DARK, topleft=(70, 375))
         if season.opponent_scouted:
             draw_text(screen, f"Style: {opponent.strength}", 32, theme.COLOR_TEXT_DARK, topleft=(70, 230))
             draw_text(screen, f"Pitch: {opponent.pitch_type}", 32, theme.COLOR_TEXT_DARK, topleft=(70, 280))

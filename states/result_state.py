@@ -16,12 +16,14 @@ class ResultState:
     def __init__(self, game):
         self.game = game
         self.panel = Panel(240, 80, 800, 580)
-        self.continue_button = Button(480, 560, 320, 70, "Continue", self.continue_season, hotkey=pygame.K_RETURN)
+        self.continue_button = Button(480, 585, 320, 65, "Continue", self.continue_season, hotkey=pygame.K_RETURN)
 
     def on_enter(self):
         game = self.game
         self.match = game.current_match
         self.won = self.match.we_won()
+        # Work out the reasons first, because record_match changes morale and fitness.
+        self.reason_lines = season_flow.explain_result(game.team, game.season, self.match)
         self.effect_lines = season_flow.record_match(game.team, game.season, self.match)
         self.ending = season_flow.ending_after_match(game.team, game.season)
         self.confetti = Confetti(70) if self.won else None
@@ -59,14 +61,18 @@ class ResultState:
         draw_text(screen, f"Academy {self.match.our_runs()}  -  {season.results[-1]['opponent']} {self.match.their_runs()}",
                   36, theme.COLOR_BOARD_TEXT, center=(640, 240))
         for number, line in enumerate(self.effect_lines):
-            draw_text(screen, line, 32, theme.COLOR_TEXT_DARK, center=(640, 320 + number * 45))
+            draw_text(screen, line, 28, theme.COLOR_TEXT_DARK, center=(640, 305 + number * 36))
+        # Why did it go this way? This teaches the player that their choices matter.
+        draw_text(screen, "Why?", 30, theme.COLOR_TEXT_DARK, center=(640, 395))
+        for number, line in enumerate(self.reason_lines):
+            draw_text(screen, line, 25, theme.COLOR_TEXT_DARK, center=(640, 427 + number * 30))
         record = f"League: {season.league_wins()} won, {min(len(season.results), 3)} played"
-        draw_text(screen, record, 30, theme.COLOR_TEXT_DARK, center=(640, 430))
+        draw_text(screen, record, 28, theme.COLOR_TEXT_DARK, center=(640, 525))
         if self.ending:
-            draw_text(screen, "The season is over...", 34, theme.COLOR_TEXT_DARK, center=(640, 490))
+            draw_text(screen, "The season is over...", 30, theme.COLOR_TEXT_DARK, center=(640, 560))
         else:
             next_opponent = season.opponents[season.week_index + 1]
-            draw_text(screen, f"Next: {next_opponent.name}", 34, theme.COLOR_TEXT_DARK, center=(640, 490))
+            draw_text(screen, f"Next: {next_opponent.name}", 30, theme.COLOR_TEXT_DARK, center=(640, 560))
         self.continue_button.draw(screen)
         if self.confetti:
             self.confetti.draw(screen)

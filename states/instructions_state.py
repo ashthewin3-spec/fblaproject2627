@@ -1,5 +1,5 @@
 # states/instructions_state.py
-# The How to Play screen: four pages that explain every rule. Prev and Next flip the pages.
+# The How to Play screen: five pages that explain every rule. Prev and Next flip the pages.
 
 import pygame
 
@@ -39,6 +39,16 @@ PAGES = [
         "Hover over a button to see a tip.",
         "Tips: scout before big matches, use the Physio for injured players, and keep morale healthy.",
         "All teams, schools and players in this game are fictional.",
+    ]),
+    ("How We Built It", [
+        "Language and tools: Python 3.12 and pygame-ce. We chose them because they are free, work on Mac and Windows, "
+        "and are easy for beginners to read. PyInstaller packs the game into one app that runs offline.",
+        "Design: every screen is its own file in states/, the rules are in logic/ with no drawing, and the data is in data/. "
+        "All art is drawn with code and the 5 sounds are made by our own script, so there is nothing to license.",
+        "Our evaluation: a tuning script plays whole seasons. A sensible player wins the title about 55% of the time "
+        "and random clicking about 7%, so skill matters and the game can be won.",
+        "Possible improvements: a pixel font, hit animations, more events and endings, and more playtesting "
+        "with color-blind players.",
     ]),
 ]
 

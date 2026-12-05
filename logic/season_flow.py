@@ -29,6 +29,50 @@ def record_match(team, season, match):
     return ["Morale -8, fitness -8."]
 
 
+def team_strength(team):
+    """Our team rating: the average skill of our best 6 players (the ones who play)."""
+    best_six = sorted(team.squad, key=lambda player: -player.average_skill())[:6]
+    return round(sum(player.average_skill() for player in best_six) / len(best_six))
+
+
+def danger_label(team, opponent):
+    """Tell the player how tough the opponent is compared with our team."""
+    gap = opponent.team_rating - team_strength(team)
+    if gap >= 8:
+        return "Tough"
+    if gap <= -8:
+        return "Easy"
+    return "Fair"
+
+
+def explain_result(team, season, match):
+    """Return up to 3 short lines saying WHY we won or lost, so the player can learn from it.
+    Call this BEFORE record_match, because record_match changes morale and fitness."""
+    won = match.we_won()
+    reasons = []
+    if team.team_morale >= 70:
+        reasons.append(f"High morale ({team.team_morale}) lifted the team.")
+    elif team.team_morale <= 30:
+        reasons.append(f"Low morale ({team.team_morale}) hurt the team.")
+    if team.team_fitness < 40:
+        reasons.append(f"The team was tired (fitness {team.team_fitness}) and played worse.")
+    if season.opponent_scouted:
+        reasons.append("Scouting the opponent gave you an edge." if won else "You scouted them, but the dice were harsh.")
+    elif not won:
+        reasons.append("You did not scout them. Scouting shows their weak spot.")
+    gap = season.current_opponent().team_rating - team_strength(team)
+    if gap >= 8:
+        reasons.append("They had a stronger team than ours." if not won else "You beat a stronger team!")
+    elif gap <= -8 and not won:
+        reasons.append("We were the stronger team, so train more and use better tactics.")
+    margin = abs(match.our_runs() - match.their_runs())
+    if margin <= 8:
+        reasons.append(f"A close match, decided by only {margin} runs.")
+    if not reasons:
+        reasons.append("A balanced match. Your choices each over decided it.")
+    return reasons[:3]
+
+
 def ending_after_match(team, season):
     """Return an ending key if the season is over now, or None if there is another week to play."""
     if team.team_morale <= 0:

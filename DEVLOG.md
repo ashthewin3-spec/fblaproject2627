@@ -80,3 +80,10 @@
 **Tools and why:** Same pygame code. Tooltips are drawn last so they sit on top of every screen.
 
 **Could be improved:** Playtest with classmates, test with color-blind players, and test sound and the `.exe` on real machines.
+
+## Judges' rubric pass
+**Built:** (1) The result screen now has a "Why?" box with up to 3 reasons for the result (morale, fitness, scouting, opponent strength, close match). The logic is `explain_result()` in `logic/season_flow.py`. (2) The pre-match screen shows our team rating next to theirs and a Danger label (Easy, Fair or Tough) from `danger_label()`. (3) The How to Play screen has a fifth page, "How We Built It": tools and why, code layout, our evaluation and possible improvements. This covers the rating sheet row about explaining and evaluating the tools.
+
+**Tools and why:** Same pygame code. We tested by rendering the screens headless and reading the screenshots.
+
+**Could be improved:** More reasons in the Why box (for example, which bowler or batting choice helped), more endings, a pixel font, and playtesting with classmates.
